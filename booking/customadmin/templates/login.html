@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Login - Sajilo Yatra{% endblock %}
+
+{% block content %}
+
+<div class="section" style="background:white; min-height:70vh; display:flex; align-items:center;">
+
+```
+<div style="max-width:420px; margin:0 auto; width:100%; padding:40px 30px; box-shadow:0 8px 25px rgba(0,0,0,0.15); border-radius:8px;">
+
+    <div style="text-align:center; margin-bottom:30px;">
+        <h1 style="font-size:32px; font-weight:800; color:var(--primary); margin-bottom:8px;">
+            Sajilo Yatra
+        </h1>
+
+        <p style="color:var(--text-gray); font-size:15px;">
+            Admin Dashboard Login
+        </p>
+    </div>
+
+    <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label style="font-weight:600;">Username</label>
+            <input type="text" name="username" required 
+            style="width:100%; padding:12px; border-radius:5px; border:1px solid var(--border-color);">
+        </div>
+
+        <div class="form-group">
+            <label style="font-weight:600;">Password</label>
+            <input type="password" name="password" required 
+            style="width:100%; padding:12px; border-radius:5px; border:1px solid var(--border-color);">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            Login
+        </button>
+
+    </form>
+
+    {% if messages %}
+    <div style="margin-top:15px;">
+        {% for message in messages %}
+        <div style="background:#F8D7DA; color:#721C24; padding:10px; border-radius:5px; font-size:14px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+```
+
+</div>
+
+{% endblock %}

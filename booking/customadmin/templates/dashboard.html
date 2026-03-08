@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f8ff;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #007b7f;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: white;
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            background-color: #005f63;
+        }
+        .content {
+            padding: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+            <h3 class="text-center">Admin Panel</h3>
+            <a href="#">Dashboard</a>
+            <a href="#">Tourists</a>
+            <a href="#">Tours</a>
+            <a href="#">Bookings</a>
+            <a href="#">Payments</a>
+            <a href="#">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 content">
+            <h2>Welcome, {{ request.user.username }}</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card text-bg-primary">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Tours</h5>
+                            <p class="card-text">{{ total_tours }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-bg-success">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Bookings</h5>
+                            <p class="card-text">{{ total_bookings }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-bg-warning">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Tourists</h5>
+                            <p class="card-text">{{ total_tourists }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-bg-danger">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Payments</h5>
+                            <p class="card-text">{{ total_payments }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
